@@ -176,7 +176,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </section>
 
 <footer class="band sec foot">
-<div class="wrap">QM 47400 Predictive Analytics · Group 06 · Purdue University. Sample rows: 2,000 of the 5,804 bookings in one cross-validation fold, scored by a model trained on the other four folds; no booking IDs. Data: ahsan81, Hotel Reservations Dataset, Kaggle.</div>
+<div class="wrap">A QM 47400 Predictive Analytics student project, Purdue University. Sample rows: 2,000 of the 5,804 bookings in one cross-validation fold, scored by a model trained on the other four folds; no booking IDs. Data: ahsan81, Hotel Reservations Dataset, Kaggle.</div>
 </footer>
 </main>
 
@@ -234,7 +234,7 @@ $("plan").innerHTML=`<div class="c"><b>${k.toLocaleString()}</b><strong>Call to 
 $("listTitle").textContent=`The call list: top ${c}% of ${N.toLocaleString()} sample bookings`;
 $("listSub").textContent=st.mode==="risk"?"Sorted by predicted chance of cancelling. The last column is what actually happened, shown here only because these are past bookings.":"Sorted by risk × booking value, so expensive risky stays come first. The last column is what actually happened, shown only because these are past bookings.";
 const sh=Math.min(st.shown,k);
-$("tb").innerHTML=list.slice(0,sh).map((r,i)=>{const t=tier(r.p);return `<tr><td class="n">${i+1}</td><td class="n"><span class="bar" style="width:${Math.round(r.p*36)}px"></span>${Math.round(r.p*100)}%</td><td><span class="pill ${t}">${TN[t]}</span></td><td class="n">${MON[r.m-1]} ${r.yr}</td><td class="n">${r.lead} days</td><td class="hide-s">${esc(r.seg)}</td><td class="n hide-s">${r.n}</td><td class="n">${r.v?Math.round(r.v).toLocaleString():"–"}</td><td class="n hide-s">${r.req}</td><td>${r.y?"Yes":"No"}</td></tr>`}).join("");
+$("tb").innerHTML=list.slice(0,sh).map((r,i)=>{const t=tier(r.p);return `<tr><td class="n">${i+1}</td><td class="n"><span class="bar" style="width:${Math.round(r.p*36)}px"></span>${r.p>=0.995?"&gt;99":Math.round(r.p*100)}%</td><td><span class="pill ${t}">${TN[t]}</span></td><td class="n">${MON[r.m-1]} ${r.yr}</td><td class="n">${r.lead} days</td><td class="hide-s">${esc(r.seg)}</td><td class="n hide-s">${r.n}</td><td class="n">${r.v?Math.round(r.v).toLocaleString():"–"}</td><td class="n hide-s">${r.req}</td><td>${r.y?"Yes":"No"}</td></tr>`}).join("");
 const mb=$("more");mb.hidden=sh>=k;mb.textContent=`Show ${Math.min(15,k-sh)} more (${(k-sh).toLocaleString()} left)`;
 const reach=(arr,w)=>{const top=arr.slice(0,k);return w?top.reduce((s,r)=>s+r.y*r.v,0)/totV:top.reduce((s,r)=>s+r.y,0)/totY};
 const rows=[["Cancellations reached","Risk order",reach(byRisk),""],["","Revenue order",reach(byVal),"v"],["€ of canceled stays reached","Risk order",reach(byRisk,1),""],["","Revenue order",reach(byVal,1),"v"]];
